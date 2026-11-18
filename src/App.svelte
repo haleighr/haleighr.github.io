@@ -13,6 +13,14 @@
 
   const blinkies = ['family-guy', 'bliss', '70s-show', 'geek', 'sprite', 'surfer', 'clubpenguin', 'zombies', 'nyancat']
 
+  let dark = $state(document.documentElement.dataset.theme === 'dark')
+
+  function toggleTheme() {
+    dark = !dark
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light') } catch {}
+  }
+
   const visitors = String(Math.floor(Math.random() * 90000) + 10000).padStart(6, '0')
 
   const boom = new Audio('/sounds/button.wav')
@@ -45,6 +53,7 @@
         <li><a href="#projects">» Projects</a></li>
         <li><a href="#contact">» Contact</a></li>
       </ul>
+      <button class="theme-toggle" onclick={toggleTheme}>{dark ? '☀ Light Mode' : '☾ Dark Mode'}</button>
       <div class="counter">
         <p>You are visitor #</p>
         <div class="digits">{visitors}</div>

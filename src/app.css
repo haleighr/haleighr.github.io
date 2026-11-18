@@ -241,6 +241,66 @@ footer hr {
   width: 100%;
 }
 
+.theme-toggle {
+  display: block;
+  margin: 0 8px 8px;
+  width: calc(100% - 16px);
+  padding: 2px 4px;
+  background: var(--gray);
+  color: var(--black);
+  border: 3px outset var(--gray);
+  font: bold 0.75rem Verdana, Tahoma, Geneva, sans-serif;
+  cursor: inherit;
+}
+.theme-toggle:active {
+  border-style: inset;
+}
+
+:root[data-theme='dark'] {
+  color: #e0e0e0;
+}
+[data-theme='dark'] body {
+  background-color: #111;
+  background-image: radial-gradient(#333 1px, transparent 1px);
+}
+[data-theme='dark'] .box {
+  background: #1a1a1a;
+  border-color: #555;
+  box-shadow: 4px 4px 0 var(--accent-dark);
+}
+[data-theme='dark'] .banner {
+  border-color: #555;
+}
+[data-theme='dark'] a {
+  color: var(--accent);
+}
+[data-theme='dark'] a:visited {
+  color: #c58cff;
+}
+[data-theme='dark'] a:hover,
+[data-theme='dark'] .sidebar a:hover {
+  background: var(--accent-dark);
+  color: var(--white);
+}
+[data-theme='dark'] .sidebar a {
+  color: #e0e0e0;
+}
+[data-theme='dark'] .button,
+[data-theme='dark'] .button:visited {
+  color: var(--black);
+}
+[data-theme='dark'] .button:hover {
+  background: var(--black);
+  color: var(--accent);
+}
+[data-theme='dark'] .counter,
+[data-theme='dark'] .project {
+  border-color: #555;
+}
+[data-theme='dark'] .digits {
+  border-color: #555;
+}
+
 @media (max-width: 640px) {
   .layout {
     grid-template-columns: 1fr;
