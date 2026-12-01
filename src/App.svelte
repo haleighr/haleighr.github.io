@@ -1,6 +1,8 @@
 <script>
   import resume from './assets/Haleigh_Renfroe_Resume_2026.pdf'
   import secret from './assets/image.png'
+  import NowPlaying from './NowPlaying.svelte'
+  import Guestbook from './Guestbook.svelte'
 
   let showSecret = $state(false)
 
@@ -46,19 +48,17 @@
   </header>
 
   <div class="layout">
-    <nav class="sidebar box">
-      <div class="box-title">Navigation</div>
-      <ul>
-        <li><a href="#about">» About Me</a></li>
-        <li><a href="#projects">» Projects</a></li>
-        <li><a href="#contact">» Contact</a></li>
-      </ul>
-      <button class="theme-toggle" onclick={toggleTheme}>{dark ? '☀ Light Mode' : '☾ Dark Mode'}</button>
-      <div class="counter">
-        <p>You are visitor #</p>
-        <div class="digits">{visitors}</div>
+    <aside>
+      <NowPlaying />
+      <Guestbook />
+      <div class="sidebar box">
+        <button class="theme-toggle top" onclick={toggleTheme}>{dark ? '☀ Light Mode' : '☾ Dark Mode'}</button>
+        <div class="counter">
+          <p>You are visitor #</p>
+          <div class="digits">{visitors}</div>
+        </div>
       </div>
-    </nav>
+    </aside>
 
     <main>
       <section id="about" class="box">
@@ -100,7 +100,7 @@
 
   <footer>
     <hr />
-    <p><button class="secret" onclick={() => (showSecret = true)}>©</button> 2026 Haleigh Renfroe &nbsp;|&nbsp; Made with Svelte &nbsp;|&nbsp; Cursors from <a href="https://www.rw-designer.com/cursor-set/old-roblox">rw-designer.com</a></p>
+    <p><button class="secret" onclick={() => (showSecret = true)}>©</button> 2026 Haleigh Renfroe</p>
   </footer>
 </div>
 
