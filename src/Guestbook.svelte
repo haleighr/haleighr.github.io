@@ -1,9 +1,7 @@
 <script>
-  import { initializeApp } from 'firebase/app'
-  import { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from 'firebase/firestore'
-  import { firebaseConfig } from './config.js'
+  import { collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp } from 'firebase/firestore'
+  import { db } from './firebase.js'
 
-  const db = getFirestore(initializeApp(firebaseConfig))
   const entries = collection(db, 'guestbook')
 
   let list = $state([])

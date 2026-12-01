@@ -2,6 +2,8 @@
   import resume from './assets/Haleigh_Renfroe_Resume_2026.pdf'
   import secret from './assets/image.png'
   import Guestbook from './Guestbook.svelte'
+  import { doc, setDoc, increment, onSnapshot } from 'firebase/firestore'
+  import { db } from './firebase.js'
 
   let showSecret = $state(false)
 
@@ -22,7 +24,27 @@
     try { localStorage.setItem('theme', dark ? 'dark' : 'light') } catch {}
   }
 
-  const visitors = String(Math.floor(Math.random() * 90000) + 10000).padStart(6, '0')
+  let visitors = $state('------')
+  const counter = doc(db, 'stats', 'visitors')
+
+  /** Count this browser once, then show the live total. */
+  async function countVisit() {
+    let counted = false
+    try { counted = localStorage.getItem('counted') === 'yes' } catch {}
+    if (!counted) {
+      try {
+        await setDoc(counter, { count: increment(1) }, { merge: true })
+        localStorage.setItem('counted', 'yes')
+      } catch {}
+    }
+  }
+
+  $effect(() => {
+    countVisit()
+    return onSnapshot(counter, (snap) => {
+      if (snap.exists()) visitors = String(snap.data().count).padStart(6, '0')
+    })
+  })
 
   const boom = new Audio('/sounds/button.wav')
 
