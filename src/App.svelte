@@ -1,7 +1,6 @@
 <script>
   import resume from './assets/Haleigh_Renfroe_Resume_2026.pdf'
   import secret from './assets/image.png'
-  import NowPlaying from './NowPlaying.svelte'
   import Guestbook from './Guestbook.svelte'
 
   let showSecret = $state(false)
@@ -49,7 +48,6 @@
 
   <div class="layout">
     <aside>
-      <NowPlaying />
       <Guestbook />
       <div class="sidebar box">
         <button class="theme-toggle top" onclick={toggleTheme}>{dark ? '☀ Light Mode' : '☾ Dark Mode'}</button>
