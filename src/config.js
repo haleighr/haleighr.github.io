@@ -1,5 +1,4 @@
-export const LASTFM_USER = 'hal_eigh'
-export const LASTFM_KEY = 'PASTE_LASTFM_API_KEY'
+export const LISTENBRAINZ_USER = 'hal_eigh'
 
 export const firebaseConfig = {
   apiKey: 'AIzaSyB1DySqLwbOKppI9jlSaWEwpWdWapV8wEc',

@@ -2,6 +2,7 @@
   import resume from './assets/Haleigh_Renfroe_Resume_2026.pdf'
   import secret from './assets/image.png'
   import Guestbook from './Guestbook.svelte'
+  import NowPlaying from './NowPlaying.svelte'
   import { doc, setDoc, increment, onSnapshot } from 'firebase/firestore'
   import { db } from './firebase.js'
 
@@ -70,6 +71,7 @@
 
   <div class="layout">
     <aside>
+      <NowPlaying />
       <Guestbook />
       <div class="sidebar box">
         <button class="theme-toggle top" onclick={toggleTheme}>{dark ? '☀ Light Mode' : '☾ Dark Mode'}</button>

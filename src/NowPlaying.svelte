@@ -1,20 +1,22 @@
 <script>
-  import { LASTFM_USER, LASTFM_KEY } from './config.js'
+  import { LISTENBRAINZ_USER } from './config.js'
 
+  const api = `https://api.listenbrainz.org/1/user/${LISTENBRAINZ_USER}`
   let track = $state(null)
 
-  /** Fetch the most recent track from Last.fm. */
+  /** Fetch the current or most recent track from ListenBrainz. */
   async function load() {
     try {
-      const url = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${LASTFM_USER}&api_key=${LASTFM_KEY}&format=json&limit=1`
-      const data = await (await fetch(url)).json()
-      const t = data.recenttracks.track[0]
+      const now = (await (await fetch(`${api}/playing-now`)).json()).payload.listens[0]
+      const last = now ?? (await (await fetch(`${api}/listens?count=1`)).json()).payload.listens[0]
+      const t = last.track_metadata
+      const release = t.mbid_mapping?.caa_release_mbid
       track = {
-        name: t.name,
-        artist: t.artist['#text'],
-        art: t.image.at(-1)['#text'],
-        url: t.url,
-        playing: t['@attr']?.nowplaying === 'true',
+        name: t.track_name,
+        artist: t.artist_name,
+        art: release ? `https://coverartarchive.org/release/${release}/front-250` : null,
+        url: `https://listenbrainz.org/user/${LISTENBRAINZ_USER}/`,
+        playing: !!now,
       }
     } catch {
       track = null
