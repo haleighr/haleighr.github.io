@@ -3,6 +3,8 @@
   import secret from './assets/image.png'
   import Guestbook from './Guestbook.svelte'
   import NowPlaying from './NowPlaying.svelte'
+  import Snow from './Snow.svelte'
+  import SnowDust from './SnowDust.svelte'
   import { doc, setDoc, increment, onSnapshot } from 'firebase/firestore'
   import { db } from './firebase.js'
 
@@ -57,8 +59,12 @@
 
 <svelte:window onclick={playBoom} />
 
+<Snow />
+<img class="xmas-tree" src="/christmas-tree.png" alt="" onerror={(e) => e.currentTarget.remove()} />
+
 <div class="page">
   <header class="banner">
+    <SnowDust />
     <h1>Haleigh Renfroe</h1>
     <div class="marquee">
       <div class="track">

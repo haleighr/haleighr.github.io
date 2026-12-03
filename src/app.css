@@ -46,6 +46,20 @@ a:hover {
   color: var(--white);
   border: 3px outset var(--gray);
   text-align: center;
+  position: relative;
+}
+.xmas-tree {
+  position: fixed;
+  bottom: 0;
+  left: 8px;
+  width: 280px;
+  z-index: 4;
+  pointer-events: none;
+}
+@media (max-width: 1480px) {
+  .xmas-tree {
+    display: none;
+  }
 }
 .banner h1 {
   margin: 0;
