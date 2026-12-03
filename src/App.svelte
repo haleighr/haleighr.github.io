@@ -9,6 +9,7 @@
   import { db } from './firebase.js'
 
   let showSecret = $state(false)
+  let showTina = $state(false)
 
   const projects = [
     { name: 'Alternative Appalachia', year: 'Sep 2026 - Present', desc: 'A website made with Svelte that allows people to find alternative shows and events around Appalachia. People can also submit flyers to events they are hosting.', link: 'https://alternative-appalachia.web.app/' },
@@ -60,7 +61,7 @@
 <svelte:window onclick={playBoom} />
 
 <Snow />
-<img class="xmas-tree" src="/christmas-tree.png" alt="" onerror={(e) => e.currentTarget.remove()} />
+<img class="xmas-tree" src="/christmas-tree.png" alt="" onclick={() => (showTina = true)} onerror={(e) => e.currentTarget.remove()} />
 
 <div class="page">
   <header class="banner">
@@ -139,5 +140,15 @@
       <button onclick={() => (showSecret = false)}>X</button>
     </div>
     <img src={secret} alt="A tortoiseshell cat resting on a bed" />
+  </div>
+{/if}
+
+{#if showTina}
+  <div class="popup box">
+    <div class="box-title popup-title">
+      tina_under_tree.jpg
+      <button onclick={() => (showTina = false)}>X</button>
+    </div>
+    <img src="/tina_under_tree.jpg" alt="Tina the cat under the Christmas tree" />
   </div>
 {/if}

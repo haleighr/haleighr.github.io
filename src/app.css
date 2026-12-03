@@ -54,7 +54,6 @@ a:hover {
   left: 8px;
   width: 280px;
   z-index: 4;
-  pointer-events: none;
 }
 @media (max-width: 1480px) {
   .xmas-tree {
