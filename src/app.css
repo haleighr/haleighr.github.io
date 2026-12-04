@@ -57,7 +57,10 @@ a:hover {
 }
 @media (max-width: 1480px) {
   .xmas-tree {
-    display: none;
+    position: static;
+    display: block;
+    width: 160px;
+    margin: 0 auto 16px;
   }
 }
 .banner h1 {

@@ -61,7 +61,6 @@
 <svelte:window onclick={playBoom} />
 
 <Snow />
-<img class="xmas-tree" src="/christmas-tree.png" alt="" onclick={() => (showTina = true)} onerror={(e) => e.currentTarget.remove()} />
 
 <div class="page">
   <header class="banner">
@@ -132,6 +131,8 @@
     <p><button class="secret" onclick={() => (showSecret = true)}>©</button> 2026 Haleigh Renfroe</p>
   </footer>
 </div>
+
+<img class="xmas-tree" src="/christmas-tree.png" alt="" onclick={() => (showTina = true)} onerror={(e) => e.currentTarget.remove()} />
 
 {#if showSecret}
   <div class="popup box">
